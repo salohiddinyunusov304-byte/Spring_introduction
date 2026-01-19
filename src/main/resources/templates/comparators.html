@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <meta charset="UTF-8">
+    <title>Literals</title>
+</head>
+<body th:with="number=50">
+    <h1>50 > 5 = <p th:text="${number} > 5"></p></h1>
+    <h1>50 <= 5 = <p th:text="${number} <= 5"></p></h1>
+    <h1>50 gt 5 = <p th:text="${number} gt 5"></p></h1>
+    <h1>50 ge 5 = <p th:text="${number} ge 5"></p></h1>
+    <h1>50 eq 50 = <p th:text="${number} eq 50"></p></h1>
+    <h1>50 == 50 = <p th:text="${number} == 50"></p></h1>
+    <h1>50 ne 50 = <p th:text="${number} ne 50"></p></h1>
+    <h1>50 != 50 = <p th:text="${number} !=  50"></p></h1>
+
+</body>
+</html>

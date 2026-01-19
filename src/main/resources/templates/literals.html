@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <meta charset="UTF-8">
+    <title>Literals</title>
+</head>
+<body th:with="role='Admin'">
+    <p th:text="${'PDP Academy'}"></p>  <!-- liteal text-->
+    <p th:text="${'PDP ' + 'Academy' + fullName}"></p>
+    <p th:text="${'0.324'}"></p> <!-- liteal number-->
+    <p th:text="|PDP Academy ${fullName}|"></p> <!-- liteal substation-->
+    <!-- local variables-->
+    <div>
+      <h2>Role1: <span th:text="${role}"></span></h2>
+    </div>
+    <div>
+      <h2>Role2: <span th:text="${role}"></span></h2>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Text</title>
+</head>
+<body>
+  <h1>Welcome, <spam data-th-text="${user}"></spam></h1>
+  <h1>Welcome, <spam th:text="${user}"></spam></h1>
+  <h1 th:text="#{welcome.user}"></h1>
+  <h1 th:text="#{welcome.admin}"></h1>
+  <h1 th:utext="#{welcome.admin.html}"></h1>
+
+
+
+</body>
+</html>
