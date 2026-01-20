@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <meta charset="UTF-8">
+    <title>Literals</title>
+</head>
+
+<body th:with="number=50">
+    <div>
+        <nav th:replace="fragments :: navbar"></nav>
+    </div>
+    <p th:text="${fullName} ?: 'Not auth'"></p>
+    <p th:text="${fullName} ?:_">Not auth</p>
+
+</body>
+</html>

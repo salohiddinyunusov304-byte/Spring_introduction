@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" >
+<head th:replace="~{fragments :: head(~{::title}, ~{::link})}">
+    <meta charset="UTF-8">
+    <title>Conditional</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body th:with="number=50">
+    <div class="container">
+        <div>
+            <nav th:replace="fragments :: navbar"></nav>
+        </div>
+        <h4 th:if="${role} == 'Admin'">Hello Admin</h4>
+       <h4 th:unless="${role} == 'Admin'">Hello Admin (unless)</h4> <!--   if ni teskarisi-->
+        <div th:switch="${role}">
+            <p th:case="Admin">Adminjon</p>
+            <p th:case="User">Userjon</p>
+            <p th:case="*">Annonim User</p>
+
+        </div>
+    </div>
+    <script th:replace="fragments :: js" />
+</body>
+</html>
