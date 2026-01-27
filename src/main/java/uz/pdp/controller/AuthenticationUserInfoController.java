@@ -21,6 +21,7 @@ public class AuthenticationUserInfoController {
     }
 
     // SessionUser class yaratib ishlanadi va userlarni malumtolarini ololamiz
+
     @GetMapping("/auth/userinfo")
     public String getUserInfo() {
 //        SecurityContext context = SecurityContextHolder.getContext();
