@@ -22,7 +22,7 @@ import org.thymeleaf.templatemode.TemplateMode;
 import javax.sql.DataSource;
 
 @Configuration
-@ComponentScan({"uz.pdp", "uz.pdp.config.security", "uz.pdp.dao"})
+@ComponentScan({"uz.pdp", "uz.pdp.dao", "uz.pdp.config"})
 @EnableWebMvc
 @PropertySource("classpath:application.properties")
 public class WebMVCConfig implements WebMvcConfigurer {
