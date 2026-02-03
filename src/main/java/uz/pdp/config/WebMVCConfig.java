@@ -29,7 +29,7 @@ import javax.sql.DataSource;
 import java.util.Locale;
 
 @Configuration
-@ComponentScan({"uz.pdp", "uz.pdp.config"})
+@ComponentScan({"uz.pdp", "uz.pdp.config", "uz.pdp.controller"})
 @EnableWebMvc
 @PropertySource("classpath:application.properties")
 public class WebMVCConfig implements WebMvcConfigurer {

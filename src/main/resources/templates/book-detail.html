@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${book.title}">Book Details</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    .container { max-width: 600px; margin: auto; }
+    h1 { color: #333; }
+    .book-card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin: 20px 0;
+    }
+    .field { margin: 15px 0; }
+    .label { font-weight: bold; color: #555; }
+    .value { font-size: 18px; color: #222; }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #0066cc;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <a th:href="@{/books/list}" class="back-link">← Back to books list</a>
+
+  <h1>Book Details</h1>
+
+  <div class="book-card">
+    <div class="field">
+      <div class="label">ID:</div>
+      <div class="value" th:text="${book.id}">1</div>
+    </div>
+
+    <div class="field">
+      <div class="label">Title:</div>
+      <div class="value" th:text="${book.title}">1984</div>
+    </div>
+
+    <div class="field">
+      <div class="label">Author:</div>
+      <div class="value" th:text="${book.author}">George Orwell</div>
+    </div>
+
+    <!-- Agar qo'shimcha maydonlar bo'lsa -->
+    <div th:if="${book.year != null}" class="field">
+      <div class="label">Year:</div>
+      <div class="value" th:text="${book.year}">1949</div>
+    </div>
+
+    <div th:if="${book.genre != null}" class="field">
+      <div class="label">Genre:</div>
+      <div class="value" th:text="${book.genre}">Dystopian</div>
+    </div>
+  </div>
+
+  <div>
+    <a th:href="@{/books}">
+      <button style="padding: 10px 20px; background: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer;">
+        Back to List
+      </button>
+    </a>
+  </div>
+</div>
+</body>
+</html>
