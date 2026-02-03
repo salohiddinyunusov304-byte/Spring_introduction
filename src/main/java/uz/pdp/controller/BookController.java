@@ -10,20 +10,25 @@ import org.springframework.web.servlet.ModelAndView;
 import uz.pdp.dto.Book;
 import uz.pdp.exeptions.BookNotFoundException;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicInteger;
 
 @Controller
 @RequestMapping("/books")
 public class BookController {
     private final MessageSource messageSource;
+    private final AtomicInteger bookIdCounter = new AtomicInteger(1);
 
-    private final List<Book> books = List.of(
-            new Book(1, "1984", "George Orwell"),
-            new Book(2, "Otgan Kunlar", "Abdulla Qodiriy"),
-            new Book(3, "Onta Negir Bolasi", "Agata Kristi")
-    );
+    private final List<Book> books = new ArrayList<>() {
+        {
+            add(new Book(bookIdCounter.getAndIncrement(), "1984", "George Orwell"));
+            add(new Book(bookIdCounter.getAndIncrement(), "Otgan Kunlar", "Abdulla Qodiriy"));
+            add(new Book(bookIdCounter.getAndIncrement(), "Onta Negir Bolasi", "Agata Kristi"));
+        }
+    };
 
     public BookController(MessageSource messageSource) {
         this.messageSource = messageSource;
@@ -39,26 +44,37 @@ public class BookController {
     public String getBookId(@PathVariable(name = "bookId") Integer bookId, Model model,
                             @CookieValue(name = "language", required = false) String langCookie,
                             @RequestParam(name = "lang", required = false) String language) {
-        throw new ArrayIndexOutOfBoundsException("Custom exception for global handler");
+//        throw new ArrayIndexOutOfBoundsException("Custom exception for global handler");
 
-//        String lang = Objects.requireNonNullElse(language, langCookie != null ? langCookie : "uz");
-//        String errorMessage = messageSource.getMessage("book.not.found.error", new Object[]{bookId}, Locale.forLanguageTag(lang));
-//
-//        Book book = books.stream()
-//                .filter(b -> b.getId().equals(bookId))
-//                .findFirst()
-//                .orElseThrow(
-//                        () -> new BookNotFoundException(errorMessage)
-//                );
-//        model.addAttribute("book", book);
-//        return "book-detail";
+        String lang = Objects.requireNonNullElse(language, langCookie != null ? langCookie : "uz");
+        String errorMessage = messageSource.getMessage("book.not.found.error", new Object[]{bookId}, Locale.forLanguageTag(lang));
+
+        Book book = books.stream()
+                .filter(b -> b.getId().equals(bookId))
+                .findFirst()
+                .orElseThrow(
+                        () -> new BookNotFoundException(errorMessage)
+                );
+        model.addAttribute("book", book);
+        return "book-detail";
     }
 
-//    @ExceptionHandler({BookNotFoundException.class})
-//    public ModelAndView error_404(HttpServletRequest request, BookNotFoundException ex) {
-//        ModelAndView modelAndView = new ModelAndView("error/404");
-//        modelAndView.addObject("message", ex.getMessage());
-//        modelAndView.addObject("url", request.getRequestURI());
-//        return modelAndView;
-//    }
+    @GetMapping("/create")
+    public String createBookForm(Model model) {
+        model.addAttribute("book", new Book());
+        return "book-create";
+    }
+
+    @PostMapping("/create")
+    public String createBookSubmit(@ModelAttribute Book book, Model model) {
+        Book newBook = Book.builder()
+                .id(bookIdCounter.getAndIncrement())
+                .title(book.getTitle())
+                .author(book.getAuthor())
+                .build();
+        books.add(newBook);
+
+        model.addAttribute("books", book);
+        return "books";
+    }
 }
